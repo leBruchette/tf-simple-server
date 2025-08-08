@@ -1,0 +1,21 @@
+# Terraform state and crash logs
+*.tfstate
+*.tfstate.*
+crash.log
+
+# Terraform plan output
+*.tfplan
+
+# Terraform variables files
+*.tfvars
+
+# Local keys and sensitive files
+keys/
+.private/
+
+# Provider-specific files
+.terraform/
+.terraform.lock.hcl
+
+# OS generated files
+.DS_Store
