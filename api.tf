@@ -1,28 +1,21 @@
-# VPC Link for API Gateway to access resources in VPC
-resource "aws_apigatewayv2_vpc_link" "simpleserver" {
-  name       = "simpleserver-vpc-link"
-  subnet_ids = local.subnet_ids
-  security_group_ids = [aws_security_group.simpleserver_ec2_sg.id]
+# HTTP API Gateway definition
+resource "aws_apigatewayv2_api" "http_api" {
+  name          = "simpleserver-http-api"
+  protocol_type = "HTTP"
 }
+
 
 # Integration between API Gateway and the Application Load Balancer
 resource "aws_apigatewayv2_integration" "simpleserver" {
   api_id = aws_apigatewayv2_api.http_api.id
   integration_type       = "HTTP_PROXY"
   integration_method     = "ANY"
-  integration_uri        = aws_lb_listener.simpleserver_listener.arn
-  connection_type        = "VPC_LINK"
-  connection_id          = aws_apigatewayv2_vpc_link.simpleserver.id
+  integration_uri        = "http://${aws_instance.simpleserver.public_ip}:80"
+  connection_type        = "INTERNET"
   payload_format_version = "1.0"
   request_parameters     = {
     "overwrite:path" = "/$request.path.proxy" // re-adding the leading slash that is removed in our route_key
   }
-}
-
-# HTTP API Gateway definition
-resource "aws_apigatewayv2_api" "http_api" {
-  name          = "simpleserver-http-api"
-  protocol_type = "HTTP"
 }
 
 # Route for forwarding requests to the integration

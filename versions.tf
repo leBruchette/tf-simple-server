@@ -6,13 +6,8 @@ terraform {
     null = "~> 3.0"
   }
 
-
+  // All of the required configuration is passed from the command line, give all of the TF_VAR_* variables are set
   // terraform init -backend-config="bucket=$(echo $TF_VAR_bucket)" -backend-config="key=$(echo $TF_VAR_key)" -backend-config="region=$(echo $TF_VAR_region)" -backend-config="dynamodb_table=$(echo $TF_VAR_dynamodb_table)"
-  backend "s3" {
-    # bucket         = "689385914997-terraform-state-bucket"
-    # key            = "terraform/states/689385914997-tf-httpbin.tfstate"
-    # region         = "us-east-1"
-    # dynamodb_table = "689385914997-terraform-locks"
-  }
+  backend "s3" {}
 }
 
